@@ -1,0 +1,266 @@
+/* 1. Root Variables - Consistent with Organic Garden Palette */
+:root {
+    --primary-green: #2d6a4f;
+    --dark-moss: #1b4332;
+    --light-mint: #d8f3dc;
+    --secondary-green: #52b788;
+    --sidebar-width: 260px;
+    --white: #ffffff;
+    --bg-gray: #f4f7f6;
+    --text-dark: #1b4332;
+    --text-muted: #6c757d;
+    --shadow: 0 4px 15px rgba(0,0,0,0.08);
+    --transition: 0.3s ease;
+}
+
+/* 2. Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+    background-color: var(--bg-gray);
+    color: var(--text-dark);
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 3. Reusable Sidebar (Identical to Store) */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--dark-moss);
+    color: var(--white);
+    position: fixed;
+    height: 100vh;
+    z-index: 1000;
+}
+
+.sidebar-header {
+    padding: 30px 20px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sidebar-header i {
+    font-size: 2.5rem;
+    color: var(--secondary-green);
+    margin-bottom: 10px;
+}
+
+.sidebar-header h2 {
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.sidebar-menu {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.sidebar-menu li a {
+    display: block;
+    padding: 15px 25px;
+    color: #b7e4c7;
+    text-decoration: none;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+}
+
+.sidebar-menu li a i {
+    margin-right: 15px;
+    width: 20px;
+    font-size: 1.1rem;
+}
+
+.sidebar-menu li.active a, 
+.sidebar-menu li a:hover {
+    background: rgba(255,255,255,0.1);
+    color: var(--white);
+    border-left: 5px solid var(--secondary-green);
+}
+
+/* 4. Main Content Area */
+.main-content {
+    margin-left: var(--sidebar-width);
+    flex: 1;
+    padding: 30px;
+    width: calc(100% - var(--sidebar-width));
+}
+
+/* 5. Header Card (The Welcome Area) */
+.header-card {
+    background: var(--white);
+    padding: 25px 35px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+    border-left: 6px solid var(--primary-green);
+}
+
+.header-card h1 {
+    font-size: 1.8rem;
+    color: var(--dark-moss);
+}
+
+.header-card p {
+    color: var(--text-muted);
+}
+
+/* 6. Stats Grid & Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    box-shadow: var(--shadow);
+    transition: transform var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    width: 65px;
+    height: 65px;
+    background: var(--light-mint);
+    color: var(--primary-green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    border-radius: 12px;
+    margin-right: 20px;
+}
+
+/* Icon Variations */
+.stat-icon.surplus { background: #e9edc9; color: #606c38; }
+.stat-icon.wallet { background: #faedcd; color: #d4a373; }
+
+.stat-info h3 {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+}
+
+.stat-info p {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--dark-moss);
+}
+
+/* 7. Data Cards (For Forms & Tables) */
+.data-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.data-card h3 {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--bg-gray);
+    color: var(--primary-green);
+}
+
+/* 8. Common Form Styling */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+.form-group input:focus {
+    border-color: var(--primary-green);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+}
+
+.btn-primary {
+    background: var(--primary-green);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    background: var(--dark-moss);
+}
+
+
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 30px; }
+.stat-card { background: var(--white); padding: 20px; border-radius: 12px; display: flex; align-items: center; box-shadow: var(--shadow); }
+.crop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+.crop-card { background: #fff; padding: 15px; border-radius: 10px; border-left: 5px solid var(--primary-green); box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.flex-row { display: flex; justify-content: space-between; margin-top: 5px; }
+.text-surplus { color: var(--primary-green); font-weight: bold; }
+.alert-success { background: #d4edda; color: #155724; padding: 10px; border-radius: 5px; margin-bottom: 10px; }
+
+
+/* Notifications */
+.notification-section {
+    margin-bottom: 20px;
+}
+.alert-info {
+    background: #e3f2fd;
+    border-left: 5px solid #2196f3;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    color: #0d47a1;
+}
+.alert-success { background: #d4edda; color: #155724; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
+
+/* Crop Cards */
+.crop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+}
+.crop-card {
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 5px solid #2d6a4f;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.flex-row { display: flex; justify-content: space-between; margin-top: 5px; }
+.text-surplus { color: #2d6a4f; font-weight: bold; }

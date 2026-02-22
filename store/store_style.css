@@ -1,0 +1,336 @@
+/* --- Organic Garden - Unified Store CSS --- */
+:root {
+  --primary-green: #2d6a4f;
+  --dark-moss: #1b4332;
+  --light-mint: #d8f3dc;
+  --white: #ffffff;
+  --bg-gray: #f4f7f6;
+  --text-dark: #2d3436;
+  --sidebar-width: 250px;
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  --danger: #e74c3c;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: var(--bg-gray);
+  color: var(--text-dark);
+  display: flex;
+}
+
+/* --- Sidebar Styling --- */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--dark-moss);
+  height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding: 25px 15px;
+  color: white;
+  z-index: 1000;
+}
+
+.sidebar-header {
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-align: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 20px;
+  color: var(--light-mint);
+}
+
+.sidebar-menu {
+  list-style: none;
+}
+.sidebar-menu li {
+  margin-bottom: 8px;
+}
+
+.sidebar-menu a {
+  color: #b7e4c7;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  border-radius: 8px;
+  gap: 12px;
+  transition: 0.3s ease;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+  background: var(--primary-green);
+  color: white;
+}
+
+/* --- Main Content Layout --- */
+.main-content {
+  margin-left: var(--sidebar-width);
+  width: calc(100% - var(--sidebar-width));
+  padding: 30px;
+}
+
+/* Header Section (from previous dashboard) */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  background: var(--white);
+  padding: 15px 25px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+/* --- Cards (Dashboard Stats, Forms & Tables) --- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card,
+.form-card,
+.table-card {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-left: 5px solid var(--primary-green);
+}
+
+.stat-card i {
+  font-size: 2rem;
+  color: var(--primary-green);
+  background: var(--light-mint);
+  padding: 15px;
+  border-radius: 50%;
+}
+
+.form-card {
+  border-top: 5px solid var(--primary-green);
+  padding: 30px;
+}
+
+/* --- Inventory Form Styling --- */
+.input-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.full-width {
+  grid-column: span 2;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #444;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.form-group input:focus {
+  border-color: var(--primary-green);
+  outline: none;
+  box-shadow: 0 0 5px rgba(45, 106, 79, 0.2);
+}
+
+/* --- File Uploading UI & Live Preview --- */
+.file-upload-wrapper {
+  position: relative;
+  border: 2px dashed var(--primary-green);
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  background: #f9fffb;
+  cursor: pointer;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+
+.file-upload-wrapper:hover {
+  background: var(--light-mint);
+}
+
+.file-upload-wrapper input[type='file'] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+#image-preview {
+  max-width: 120px;
+  max-height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid var(--primary-green);
+  margin-top: 10px;
+  /* Display state handled by JS */
+}
+
+/* --- Tables & Mismatch Fixes --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+table th {
+  text-align: left;
+  background: #f8f9fa;
+  padding: 12px;
+  color: var(--primary-green);
+  border-bottom: 2px solid var(--light-mint);
+}
+
+table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle;
+}
+
+/* Image scaling fix in inventory table */
+.row-img {
+  width: 55px !important;
+  height: 55px !important;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  transition: transform 0.2s ease;
+}
+
+.row-img:hover {
+  transform: scale(2.5);
+  z-index: 10;
+  position: relative;
+  cursor: zoom-in;
+}
+
+/* --- Buttons --- */
+.btn-submit {
+  background: var(--primary-green);
+  color: white;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  transition: 0.3s;
+}
+
+.btn-submit:hover {
+  background: var(--dark-moss);
+}
+
+.btn-cancel {
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  color: #666;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.btn-cancel:hover {
+  color: var(--danger);
+}
+
+/* Report Farmer Styling */
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.card-header h3 {
+  color: #c0392b; /* Red for warning/reports */
+  margin-bottom: 20px;
+  border-bottom: 2px solid #f2f2f2;
+  padding-bottom: 10px;
+}
+
+.alert {
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+.alert.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+.alert.danger {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.btn-danger {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-danger:hover {
+  background: #c0392b;
+}
+
+.btn-cancel-box {
+  text-decoration: none;
+  color: #666;
+  background: #eee;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-weight: 600;
+  transition: 0.3s;
+  display: inline-block;
+}
+
+.btn-cancel-box:hover {
+  background: #ddd;
+  color: #333;
+}
+
+
+/* account */

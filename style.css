@@ -1,0 +1,265 @@
+/* Auth Card Styling */
+.auth-card {
+    max-width: 450px;
+    margin: 50px auto;
+    background: var(--white);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.auth-card h2 {
+    color: var(--primary-green);
+    margin-bottom: 10px;
+}
+
+.auth-card p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark-moss);
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.form-group input:focus {
+    border-color: var(--primary-green);
+    outline: none;
+    box-shadow: 0 0 5px var(--accent-green);
+}
+
+.w-100 { width: 100%; }
+
+.auth-footer {
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+.auth-footer a {
+    color: var(--primary-green);
+    text-decoration: none;
+    font-weight: bold;
+}
+/* Password Wrapper and Icon Alignment */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    padding-right: 45px; /* Leave space for the icon */
+}
+
+.toggle-icon {
+    position: absolute;
+    right: 15px;
+    cursor: pointer;
+    color: var(--primary-green);
+    font-size: 1.1rem;
+    transition: 0.3s;
+}
+
+.toggle-icon:hover {
+    color: var(--secondary-green);
+}
+
+/* Maintain previous Card Styling */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    min-height: 80vh;
+    padding: 50px 0;
+    background-color: var(--bg-gray);
+}
+
+.auth-card {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 450px;
+}
+
+.btn-full {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+
+
+/* landing page */
+/* Hero Section */
+/* root variables - ensuring they are present */
+:root {
+    --primary-green: #2d6a4f;
+    --secondary-green: #40916c;
+    --light-mint: #d8f3dc;
+    --dark-moss: #1b4332;
+    --white: #ffffff;
+    --bg-gray: #f8f9fa;
+    --shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Hero Section Styling */
+.hero {
+    padding: 120px 0;
+    background: linear-gradient(rgba(27, 67, 50, 0.85), rgba(27, 67, 50, 0.85)), 
+                url('assets/images/hero-bg.jpg') no-repeat center center/cover;
+    color: var(--white);
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+}
+
+/* Button Styling Fixes */
+.btn {
+    padding: 14px 32px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: 0.3s all ease;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--secondary-green);
+    color: var(--white);
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #52b788;
+    transform: translateY(-2px);
+}
+
+/* FIXED: btn-outline styling */
+.btn-outline {
+    background-color: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+    margin-left: 15px;
+}
+
+.btn-outline:hover {
+    background-color: var(--white);
+    color: var(--primary-green);
+}
+
+/* Feature Grid Styling */
+.features {
+    padding: 80px 0;
+    background-color: var(--white);
+}
+
+.section-title h2 {
+    text-align: center;
+    color: var(--dark-moss);
+    font-size: 2.2rem;
+}
+
+.underline {
+    width: 70px;
+    height: 4px;
+    background: var(--secondary-green);
+    margin: 15px auto 50px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    background: var(--bg-gray);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    border-bottom: 4px solid transparent;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    background: var(--white);
+    box-shadow: var(--shadow);
+    border-bottom: 4px solid var(--secondary-green);
+    transform: translateY(-5px);
+}
+
+.feature-card .icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+/* CTA Section */
+.cta {
+    padding: 80px 0;
+    text-align: center;
+    background-color: var(--light-mint);
+}
+
+
+/* Styling for the OTP Display Box */
+.otp-display-box {
+    background-color: var(--light-mint);
+    border: 2px dashed var(--primary-green);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.otp-display-box p {
+    margin-bottom: 5px !important;
+    font-size: 0.9rem;
+    color: var(--primary-green);
+    font-weight: 600;
+}
+
+.otp-code {
+    letter-spacing: 8px;
+    color: var(--dark-moss);
+    font-size: 2rem;
+    margin: 0;
+}
+
+.otp-input-field {
+    text-align: center;
+    font-size: 1.5rem !important;
+    letter-spacing: 5px;
+    font-weight: bold;
+}
